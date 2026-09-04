@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gửi Lê Ngọc Vân Anh một điều nhỏ xíu</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Patrick+Hand&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <canvas id="sky" aria-hidden="true"></canvas>
+
+    <main class="page-shell">
+      <section class="hero" aria-labelledby="headline">
+        <div class="hero-copy">
+          <p class="eyebrow" id="eyebrowText">Có một điều tui muốn nói</p>
+          <h1 id="headline">Tui thích bạn.</h1>
+          <p class="lead" id="leadText">
+            Không phải kiểu ồn ào đâu. Chỉ là mỗi lần nhắn tin với bạn, ngày của tui tự nhiên sáng hơn một chút.
+          </p>
+        </div>
+
+        <button class="envelope-button" id="openLetter" type="button" aria-label="Mở lá thư">
+          <span class="envelope-glow" aria-hidden="true"></span>
+          <img src="./assets/envelope-scene.svg" alt="" class="envelope-art" />
+          <span class="seal" aria-hidden="true"></span>
+          <span class="button-text">Mở thư</span>
+        </button>
+      </section>
+
+      <section class="letter-section" id="letterSection" aria-labelledby="letterTitle">
+        <article class="letter" id="letter">
+          <p class="letter-date" id="letterDate">04.09.2026</p>
+          <h2 id="letterTitle">Gửi Lê Ngọc Vân Anh,</h2>
+          <div class="letter-lines" id="letterLines"></div>
+          <p class="signature" id="signature">- tui</p>
+        </article>
+
+        <div class="answer-panel" id="answerPanel" aria-label="Câu trả lời">
+          <p class="answer-kicker">Vậy nên...</p>
+          <h2 id="questionText">Bạn cho tui một cơ hội nhé?</h2>
+          <div class="actions">
+            <button class="choice choice-yes" id="yesButton" type="button">
+              <span aria-hidden="true">♡</span>
+              Có
+            </button>
+            <button class="choice choice-wait" id="waitButton" type="button">
+              Để tui nghĩ thêm
+            </button>
+          </div>
+          <p class="soft-note" id="softNote">
+            Dù câu trả lời là gì, tui vẫn vui vì cuối cùng đã nói thật lòng.
+          </p>
+        </div>
+      </section>
+
+      <section class="memory-strip" aria-label="Những điều nhỏ">
+        <div class="memory-item">
+          <span class="memory-number">01</span>
+          <p>Nụ cười của bạn làm mấy ngày bình thường bớt bình thường.</p>
+        </div>
+        <div class="memory-item">
+          <span class="memory-number">02</span>
+          <p>Tui thích cách bạn quan tâm mọi thứ bằng một sự dịu dàng rất riêng.</p>
+        </div>
+        <div class="memory-item">
+          <span class="memory-number">03</span>
+          <p>Và tui muốn được bước gần bạn hơn, chậm thôi, nhưng thật lòng.</p>
+        </div>
+      </section>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

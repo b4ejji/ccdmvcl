@@ -1,0 +1,33 @@
+# Crush Confession Web
+
+Web tinh gon de to tinh crush bang mot la thu tuong tac.
+
+## Chay thu
+
+```powershell
+python -m http.server 5173 --bind 127.0.0.1
+```
+
+Mo:
+
+```text
+http://127.0.0.1:5173/
+```
+
+## Doi ten va loi nhan
+
+Mo `script.js`, sua cac dong trong `CONFIG`:
+
+```js
+const CONFIG = {
+  crushName: "Le Ngoc Van Anh",
+  yourName: "tui",
+  headline: "Tui thich ban.",
+  lines: [
+    "Dong thu nhat...",
+    "Dong thu hai..."
+  ]
+};
+```
+
+Neu muon gui cho crush bang dien thoai, deploy folder nay len Netlify, Vercel, GitHub Pages, hoac bat tunnel tam thoi bang cong cu ban dang dung.
