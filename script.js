@@ -2,19 +2,19 @@ const CONFIG = {
   crushName: "Lê Ngọc Vân Anh",
   yourName: "tui",
   dateText: "04.09.2026",
-  eyebrow: "Có một điều tui muốn nói",
+  replyEndpoint: "",
+  eyebrow: "Nói qua tin nhắn thì hơi khó",
   headline: "Tui thích bạn.",
-  lead:
-    "Không phải kiểu ồn ào đâu. Chỉ là mỗi lần thấy bạn, ngày của tui tự nhiên sáng hơn một chút.",
-  question: "Bạn cho tui một cơ hội nhé?",
+  lead: "Nên tui làm cái này để nói cho đàng hoàng hơn một chút.",
+  question: "Nếu bạn cũng thấy ổn, mình thử tìm hiểu nhau nha?",
   lines: [
-    "Tui đã định nói điều này nhiều lần, rồi lại thôi vì sợ làm mọi thứ kỳ đi.",
-    "Nhưng càng giữ trong lòng, tui càng nhận ra cảm xúc này không phải một phút rung động thoáng qua.",
-    "Tui thích bạn ở những điều rất nhỏ: cách bạn cười, cách bạn lắng nghe, và cả cách bạn làm tui muốn trở thành một phiên bản tốt hơn.",
-    "Nếu bạn cũng có một chút cảm tình, mình thử cho nhau cơ hội nhé. Chậm thôi cũng được, miễn là thật lòng."
+    "Thật ra tui định nói mấy lần rồi, nhưng gõ xong lại xóa vì sợ tự nhiên làm bạn khó xử.",
+    "Mình quen nhau qua tin nhắn, vậy mà càng nói chuyện tui càng thấy bạn cuốn theo kiểu rất khó giải thích.",
+    "Tui thích cách bạn nhắn, thích mấy câu chuyện nhỏ nhỏ của bạn, và thích cảm giác chờ tin nhắn từ bạn.",
+    "Nếu bạn cũng có chút cảm tình, mình thử tìm hiểu nhau nghiêm túc hơn nha. Không cần vội, cứ tự nhiên thôi."
   ],
-  yesMessage: "Vậy là từ hôm nay, tui được thích bạn công khai hơn một chút rồi.",
-  waitMessage: "Không sao đâu. Tui trân trọng câu trả lời của bạn, dù là hôm nay hay một ngày khác."
+  yesMessage: "Tui nhận câu trả lời rồi. Tự nhiên thấy vui ngang.",
+  waitMessage: "Không sao nha. Tui vẫn vui vì đã nói rõ lòng mình."
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -27,6 +27,7 @@ const letterLines = $("#letterLines");
 const toast = $("#toast");
 const yesButton = $("#yesButton");
 const waitButton = $("#waitButton");
+const replyStatus = $("#replyStatus");
 
 let particles = [];
 let reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -136,6 +137,49 @@ function showToast(message) {
   }, 4200);
 }
 
+function setReplyStatus(message) {
+  replyStatus.hidden = false;
+  replyStatus.textContent = message;
+}
+
+async function sendReply(answer, label) {
+  const payload = {
+    answer,
+    label,
+    crushName: CONFIG.crushName,
+    page: window.location.href,
+    sentAt: new Date().toISOString()
+  };
+
+  window.localStorage.setItem("confessionReply", JSON.stringify(payload));
+
+  if (!CONFIG.replyEndpoint) {
+    setReplyStatus("Câu trả lời đã được ghi lại trên trang này. Nếu muốn gửi thẳng về tui, tui sẽ bật kênh nhận riêng sau.");
+    return false;
+  }
+
+  try {
+    const response = await fetch(CONFIG.replyEndpoint, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify(payload)
+    });
+
+    if (!response.ok) {
+      throw new Error("Reply endpoint failed");
+    }
+
+    setReplyStatus("Câu trả lời đã được gửi về cho tui rồi.");
+    return true;
+  } catch (error) {
+    setReplyStatus("Mạng hơi lỗi nên chưa gửi được. Nhưng câu trả lời vẫn hiện ở đây rồi nha.");
+    return false;
+  }
+}
+
 function createBurst(originX, originY) {
   const colors = ["#e84d6a", "#ff7a59", "#3ab8b2", "#f1b84b", "#6652b8"];
   const amount = reduceMotion ? 10 : 46;
@@ -166,12 +210,14 @@ yesButton.addEventListener("click", (event) => {
   const rect = event.currentTarget.getBoundingClientRect();
   createBurst(rect.left + rect.width / 2, rect.top + rect.height / 2);
   showToast(CONFIG.yesMessage);
-  yesButton.textContent = "Mình bắt đầu nhé";
+  sendReply("yes", "Có, thử nha");
+  yesButton.textContent = "Mình bắt đầu nha";
 });
 
 waitButton.addEventListener("click", () => {
   showToast(CONFIG.waitMessage);
-  waitButton.textContent = "Tui sẽ đợi";
+  sendReply("slow", "Mình cứ từ từ nha");
+  waitButton.textContent = "Ừ, cứ từ từ";
 });
 
 window.addEventListener("resize", resizeCanvas);
