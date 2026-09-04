@@ -13,8 +13,8 @@ const CONFIG = {
     "Tui thích cách bạn nhắn, thích mấy câu chuyện nhỏ nhỏ của bạn, và thích cảm giác chờ tin nhắn từ bạn.",
     "Nếu bạn cũng có chút cảm tình, mình thử tìm hiểu nhau nghiêm túc hơn nha. Không cần vội, cứ tự nhiên thôi."
   ],
-  yesMessage: "Tui nhận câu trả lời rồi. Tự nhiên thấy vui ngang.",
-  waitMessage: "Không sao nha. Tui vẫn vui vì đã nói rõ lòng mình."
+  yesMessage: "Oke, tui vui nha.",
+  waitMessage: "Không sao nha. Mình cứ từ từ."
 };
 
 const $ = (selector) => document.querySelector(selector);
@@ -151,10 +151,14 @@ async function sendReply(answer, label) {
     sentAt: new Date().toISOString()
   };
 
-  window.localStorage.setItem("confessionReply", JSON.stringify(payload));
+  try {
+    window.localStorage.setItem("confessionReply", JSON.stringify(payload));
+  } catch (error) {
+    // Some mobile private browsers block localStorage.
+  }
 
   if (!CONFIG.replyEndpoint) {
-    setReplyStatus("Câu trả lời đã được ghi lại trên trang này. Nếu muốn gửi thẳng về tui, tui sẽ bật kênh nhận riêng sau.");
+    setReplyStatus(`Trang này chưa bật gửi tự động. Bạn gửi lại tui câu này nha: "${label}"`);
     return false;
   }
 
